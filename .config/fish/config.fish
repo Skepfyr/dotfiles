@@ -1,12 +1,15 @@
 set -x GPG_TTY (tty)
 set -x SSH_AUTH_SOCK (gpgconf --list-dirs agent-ssh-socket)
 
-if status --is-interactive; and test -z "$DISPLAY"; and test "$XDG_VTNR" = 1
-  exec Hyprland 
-end
-
 starship init fish | source
 zoxide init fish | source
 direnv hook fish | source
 
-thefuck --alias | source
+
+# BEGIN opam configuration
+# This is useful if you're using opam as it adds:
+#   - the correct directories to the PATH
+#   - auto-completion for the opam binary
+# This section can be safely removed at any time if needed.
+test -r '/home/jack/.opam/opam-init/init.fish' && source '/home/jack/.opam/opam-init/init.fish' > /dev/null 2> /dev/null; or true
+# END opam configuration

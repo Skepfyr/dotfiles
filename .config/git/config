@@ -32,23 +32,29 @@
 	followtags = true
 [rerere]
 	enabled = true
+	autoupdate = true
 [merge]
 	conflictstyle = zdiff3
 [rebase]
 	autosquash = true
 	autostash = true
+	updateRefs = true
 [interactive]
 	diffFilter = delta --color-only
 [diff]
 	colorMoved = default
 	algorithm = histogram
 	submodule = log
+	renames = true
+	mnemonicPrefix = true
 [delta]
 	navigate = true
 [transfer]
 	fsckobjects = true
 [fetch]
 	fsckobjects = true
+	all = true
+	prune = true
 [receive]
 	fsckobjects = true
 [status]
@@ -57,3 +63,8 @@
 	recurse = true
 [tag]
 	gpgSign = true
+	sort = version:refname
+[grep]
+	patternType = perl
+[help]
+	autocorrect = prompt
